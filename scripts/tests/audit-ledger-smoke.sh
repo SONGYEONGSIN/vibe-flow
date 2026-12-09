@@ -218,6 +218,19 @@ vc=$(jq -r 'select(.status=="verified")|.id' "$LED4" 2>/dev/null | wc -l | tr -d
 [ "$vc" = "6" ] && ok "6-way 병렬 resolve → 6건 전부 verified (lost-update 없음)" || ng "verified=$vc (want 6, lost-update)"
 [ ! -d "$LED4.lock" ] && ok "정상 op 후 .lock 잔존 없음 (release_lock)" || ng ".lock 누수"
 
+echo "=== #312: 비원자 mkdir(uutils) 환경에서도 병렬 resolve lost-update 없음 ==="
+# ubuntu-26.04 runner 의 uutils mkdir 0.10.0 은 경쟁 시 둘 다 성공을 반환한다(200회 중 141회 겹침 실측).
+# 항상 성공하는 mkdir shim 으로 그 동작을 플랫폼 무관하게 재현한다.
+SHIM="$TMP/shim"; mkdir -p "$SHIM"; REAL_MKDIR="$(command -v mkdir)"
+printf '#!/bin/bash\nexec "%s" -p "$@"\n' "$REAL_MKDIR" > "$SHIM/mkdir"; chmod +x "$SHIM/mkdir"
+LED5="$TMP/led5.jsonl"; : > "$LED5"
+for i in 1 2 3 4 5 6; do mkf | LEDGER="$LED5" bash "$SCRIPT" append >/dev/null; done
+for n in 01 02 03 04 05 06; do LEDGER="$LED5" bash "$SCRIPT" mark-fixed "F-Z$n" >/dev/null; done
+for n in 01 02 03 04 05 06; do ( PATH="$SHIM:$PATH" LEDGER="$LED5" bash "$SCRIPT" resolve "F-Z$n" "+0.1 m" verified >/dev/null 2>&1 ) & done
+wait
+vc=$(jq -r 'select(.status=="verified")|.id' "$LED5" 2>/dev/null | wc -l | tr -d ' ')
+[ "$vc" = "6" ] && ok "비원자 mkdir shim 하 6-way 병렬 resolve → 6건 verified" || ng "비원자 mkdir 하 verified=$vc (want 6, lock 이 mkdir 원자성에 의존)"
+
 echo "=== F-R06: resolve 가 enqueue 된 큐 entry 도 닫는다 (이중장부 분기 차단) ==="
 # ledger 는 resolve 로 닫히는데 queue 엔트리를 닫는 주체가 없어, 이미 verified 된
 # finding 이 queued 좀비로 남아 첫 firing 이 끝난 일을 pop 한다(R17/R 실측 8건).

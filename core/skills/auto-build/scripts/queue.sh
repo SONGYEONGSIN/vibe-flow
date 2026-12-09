@@ -23,29 +23,31 @@ QUEUE_LOCK_DIR="${QUEUE_LOCK_DIR:-${PROJECT_ROOT}/.claude/.queue.lock}"
 mkdir -p "$(dirname "$QUEUE_STORE")"
 [ -f "$QUEUE_STORE" ] || touch "$QUEUE_STORE"
 
-# ── lock helpers (macOS flock 미기본 — mkdir 원자성 활용 + stale 회수) ──
-# stale 정책: SIGKILL/전원차단 후 lockdir 잔존 시 lockdir/pid의 프로세스가 죽었으면 회수.
-# mkdir 자체는 원자적이므로 회수 race는 mkdir 재시도가 흡수한다.
+# ── lock helpers (macOS flock 미기본 — noclobber 원자 생성 + stale 회수) ──
+# #312: mkdir 원자성은 coreutils 구현 의존 — ubuntu-26.04 의 uutils mkdir 은 경쟁 시 둘 다 성공한다.
+# mkdir -p 는 lockdir 컨테이너 생성용일 뿐이고, 상호배제는 bash noclobber(O_CREAT|O_EXCL)로
+# lockdir/pid 를 만드는 쪽이 보장한다.
+# stale 정책: SIGKILL/전원차단 후 lockdir/pid 잔존 시 그 프로세스가 죽었으면 pid 를 회수.
 acquire_lock() {
   local tries=50
-  while ! mkdir "$QUEUE_LOCK_DIR" 2>/dev/null; do
+  until mkdir -p "$QUEUE_LOCK_DIR" 2>/dev/null && ( set -o noclobber; echo $$ > "$QUEUE_LOCK_DIR/pid" ) 2>/dev/null; do
     # stale 검사: lockdir/pid 읽고 kill -0
     local stale_pid=""
     [ -f "$QUEUE_LOCK_DIR/pid" ] && stale_pid=$(cat "$QUEUE_LOCK_DIR/pid" 2>/dev/null || echo "")
     if [ -n "$stale_pid" ] && ! kill -0 "$stale_pid" 2>/dev/null; then
       # owner 죽음 — 회수
-      rm -rf "$QUEUE_LOCK_DIR" 2>/dev/null || true
+      rm -f "$QUEUE_LOCK_DIR/pid" 2>/dev/null || true
       continue
     fi
     tries=$((tries - 1))
     [ "$tries" -le 0 ] && { echo "queue: lock acquisition timeout (held by pid $stale_pid)" >&2; exit 2; }
     sleep 0.05
   done
-  echo $$ > "$QUEUE_LOCK_DIR/pid"
 }
 
 release_lock() {
-  rm -rf "$QUEUE_LOCK_DIR" 2>/dev/null || true
+  rm -f "$QUEUE_LOCK_DIR/pid" 2>/dev/null || true
+  rmdir "$QUEUE_LOCK_DIR" 2>/dev/null || true
 }
 
 trap 'release_lock' EXIT INT TERM
