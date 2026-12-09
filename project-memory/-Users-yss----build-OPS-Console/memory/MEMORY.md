@@ -29,3 +29,4 @@
 - [로컬 테스트 기준선 25건](local-test-baseline.md) — Node 26 의 localStorage 전역 탓. 제품 버그 아니고 CI(Node 22)는 초록. worktree 남기면 수가 두 배로 보인다
 - [새 버전 = 새 메뉴](new-version-means-new-menu.md) — '새로운 버전으로 올려줘'는 기존 메뉴 교체가 아니라 별도 메뉴(관리자 전용). 애매하면 배포 전 확인
 - [답변은 한국어 필수](reply-in-korean.md) — 진행 안내·보고·질문 모두 한국어. 영어로 답했다가 지적받음(2026-11-25)
+- [독립 단계는 알아서 병렬](parallelize-independent-tasks.md) — 계획 실행 시 의존 없는 단계는 묻지 않고 worktree 작업자로 병렬, 결과 커밋을 브랜치로 가져온다(2026-12-09 승인)
