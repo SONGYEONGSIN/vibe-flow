@@ -43,9 +43,15 @@ acquire_lock() {
     [ "$tries" -le 0 ] && { echo "queue: lock acquisition timeout (held by pid $stale_pid)" >&2; exit 2; }
     sleep 0.05
   done
+  LOCK_HELD=1
 }
 
+# 보유 중일 때만 해제 — EXIT trap 이 명시적 release 후 다시 불리거나(이중 해제) timeout 으로
+# 끝난 비보유 프로세스에서 불리면, 그 사이 다음 프로세스가 잡은 lock 을 지운다 (#312 Windows 실측).
+LOCK_HELD=0
 release_lock() {
+  [ "$LOCK_HELD" = 1 ] || return 0
+  LOCK_HELD=0
   rm -f "$QUEUE_LOCK_DIR/pid" 2>/dev/null || true
   rmdir "$QUEUE_LOCK_DIR" 2>/dev/null || true
 }
