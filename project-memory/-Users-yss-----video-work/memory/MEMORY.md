@@ -1,0 +1,2 @@
+- [HyperFrames는 데스크탑 앱으로](hyperframes-desktop-app.md) — 브라우저 preview 말고 `hyperframes open`, 돌아오면 catch-up
+- [답변은 한국어 필수](korean-replies.md) — 모든 답변·보고를 한국어로

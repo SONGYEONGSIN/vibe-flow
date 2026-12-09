@@ -14,7 +14,7 @@
 - [개발탭 수동 분석(웹→PC 폴러)](dev-control-manual-run.md) — #873 배포 완료, 회사 PC 폴러 등록·라이브 e2e 잔여. 원서GEN은 회사망 외부에서 TCP 차단(자택 실행 금지)
 - [팀 브리핑 뉴스레터](team-briefing-newsletter.md) — #884 배포(스티비 클론+claude -p 스토리+근속코너). 잔여: 맥 launchd 등록·OPS_CONSOLE_BASE_URL·Vercel cron 제거·샘플 삭제. 사진 연동 후속
 - [Claude 상태표시줄 구성](claude-statusline-setup.md) — ~/.claude/statusline.sh 6줄 레이아웃 + 이식용 원샷 프롬프트(statusline-setup-prompt.md, pbcopy)
-- [메일 CC 제외 제약](mail-cc-exclusion.md) — 이이화(llh@jinhak.com) 자동 CC 금지, operators.mail_cc_excluded 플래그(PR #852)·신규 팀메일 기능도 존중 필수
+- [메일 CC 제외 제약](mail-cc-exclusion.md) — 이이화(llh@jinhak.com) 자동 CC 금지, operators.mail_cc_excluded 플래그(PR #852)·신규 팀메일 기능도 존중 필수. 예외: 사고보고 4년제 건은 이사님 참조(2026-11-24)
 - [경쟁률 점검 자동화(세팅+페이지)](ratio-setting-audit.md) — #926~#936 머지 + 마이그·예외·폴러 셋업 전부 완료 확인(8/4). 잔여는 fix 이후 성공 실행 검증 1회뿐
 - [Graph 워크북 세션 반영 지연](graph-workbook-session-persist-delay.md) — 엑셀 PATCH는 파일 반영에 1~2분. 직후 재조회로 성공/실패 판정하면 오진(2026-08-14 실제 사고)
 - [업무 지식망 프로젝트](knowledge-vault-project.md) — 볼트=SharePoint·전원 작성·레포 PUBLIC이라 지식 못 담음. ★(a)저장소+(b)열람+(c)어시스턴트 연결까지 실운영(#982~#989, 인덱싱 10분 cron). (d)-1 빈틈수집+초안/해결 고리까지 완료(#999·#1012~#1015). ★실측: 빈틈 8건 중 초안으로 풀리는 건 1건뿐(나머지는 사람지식·기능요청·우리버그)
@@ -24,6 +24,8 @@
 - [우편물·전도금](postal-receipts-petty-cash.md) — 등기 영수증을 Agent SDK로 판독(실측 15/15)→검토→확정 시 전도금 엑셀에 한 줄. 담당자는 총괄장 대조(대학원 표기 있을 때만 대학원 시트, 82%가 담당자 다름). 엑셀 쓰기라 중복검사·위치 재조회 필수
 - [도구 메뉴(스킬 카탈로그)](dev-tools-menu.md) — /dashboard/tools. 레포 .claude/ 를 훑은 커밋 생성물(112개), MCP·플러그인은 홈에 있어 못 봄. 토글은 `npm run tools:apply` 필요
 - [오픈안내 자동 발송](open-notice-auto-mail.md) — 개발·테스트 탭, 토글 켜면 오픈 시각에 대학 안내메일. ★실발송 검증 완료(정렬 OK). 오픈 안 기다리고 발송 검증하는 법 + dispatch가 일일보고 사각지대인 점
-- [회사 PC 미완 작업](company-pc-pending-tasks.md) — 배포는 끝났고 그 PC 조치만 남은 것. 현재 4건: 원서GEN 분석 1회 · SMS env `_2` · 배정 판정 폴러 등록 · `ASSIGNMENT_EXPORT_DRY_RUN`(없으면 첫 내보내기가 실쓰기)
+- [회사 PC 미완 작업](company-pc-pending-tasks.md) — 배포는 끝났고 그 PC 조치만 남은 것. 현재 4건: 원서GEN 분석 1회 · SMS env `_2` · 배정 판정 폴러 등록 · 폴러 간격 5초/15초(Vercel 호출 절감)
 - [업무배정 프로젝트](work-assignment-project.md) — 총괄장 엑셀 → DB 원장(1,858행). PR1~PR8 완료. 막힌 건 늘 코드가 아니라 데이터·조회였다(연차 그룹 빈칸 → 전 제안 G3 탈락 / 반려가 학년도를 영영 닫음). 3월배정은 ListPattern 금지
 - [로컬 테스트 기준선 25건](local-test-baseline.md) — Node 26 의 localStorage 전역 탓. 제품 버그 아니고 CI(Node 22)는 초록. worktree 남기면 수가 두 배로 보인다
+- [새 버전 = 새 메뉴](new-version-means-new-menu.md) — '새로운 버전으로 올려줘'는 기존 메뉴 교체가 아니라 별도 메뉴(관리자 전용). 애매하면 배포 전 확인
+- [답변은 한국어 필수](reply-in-korean.md) — 진행 안내·보고·질문 모두 한국어. 영어로 답했다가 지적받음(2026-11-25)

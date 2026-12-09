@@ -1,0 +1,2 @@
+- [Coach, don't solve prompts](coach-dont-solve-prompts.md) — AI Next Circle practice: user drafts, I diagnose one change at a time
+- [Open pages with Aside](browser-use-aside.md) — use Aside app, never Claude in Chrome

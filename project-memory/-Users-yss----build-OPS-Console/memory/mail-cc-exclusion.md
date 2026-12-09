@@ -13,5 +13,7 @@ metadata:
 - 운영 DB에 마이그 적용 + 이이화 플래그 true 설정 완료 (2026-07-13).
 - 참고: 이이화 계정은 2개 — llh@jinhak.com(active, 제외 플래그 on) / llh@jinhakapply.com(deleted).
 
+**예외 (2026-11-24 사용자 지시)**: 사고보고 메일은 대학이 4년제면 이사님(이이화)을 참조로 넣는다 — `features/incidents/cc.ts` 가 role `이사` 를 플래그와 무관하게 고른다. 이 예외는 사고보고 4년제 건만이다.
+
 **Why:** 팀 기반 자동 CC는 현재 백업요청 메일뿐이지만, 새로 팀 단위 자동 메일 기능을 만들면 이 플래그를 반드시 존중해야 함.
 **How to apply:** 운영자에게 자동 메일/CC를 보내는 신규 기능 구현 시 `mail_cc_excluded=true` 운영자를 제외하는 필터를 포함할 것.

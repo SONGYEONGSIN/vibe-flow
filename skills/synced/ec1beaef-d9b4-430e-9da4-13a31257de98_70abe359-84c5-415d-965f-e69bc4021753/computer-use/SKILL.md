@@ -19,7 +19,7 @@ What Claude does first depends on which tools are present (loaded or deferred):
 
 ## Separate filesystems
 
-Computer-use actions (clicks, typing, clipboard writes) happen on the person's real computer, a different system from wherever Claude's own shell and files are, when it has them. Files Claude creates on its side do not exist on the person's machine. If Claude puts a command or file path in the person's clipboard, or types into one of their apps, the path must exist on their computer, not a path on Claude's side that they can't reach.
+Computer-use actions (clicks, typing, clipboard writes) happen on the person's real computer, which may be a different system from wherever Claude's own shell and files are, when it has them. Files Claude creates on its side may not exist on the person's machine. If Claude puts a command or file path in the person's clipboard, or types into one of their apps, the path must exist on their computer, not a path on Claude's side that they can't reach.
 
 ## Pick the right tool for the app
 
