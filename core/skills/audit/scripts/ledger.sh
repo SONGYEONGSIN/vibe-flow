@@ -47,16 +47,18 @@ next_num() {
 # F-I04/F-I07 (audit R9): 모든 mutating 커맨드(append/resolve/mark-fixed/enqueue)의
 # read-modify-write 를 mkdir 원자 락으로 직렬화. F-H02(R8)는 append 만 보호해 병렬 resolve
 # 시 lost-update 발생. trap 으로 crash/SIGINT 시 stale lock 자동 해제(F-I07).
+# #312: mkdir 원자성은 coreutils 구현 의존 — ubuntu-26.04 의 uutils mkdir 은 경쟁 시 둘 다 성공한다.
+# mkdir -p 는 컨테이너 생성용일 뿐이고, 상호배제는 bash noclobber(O_CREAT|O_EXCL) owner 파일이 보장한다.
 LOCK="$LEDGER.lock"
 acquire_lock() {
   local tries=0
-  until mkdir "$LOCK" 2>/dev/null; do
+  until mkdir -p "$LOCK" 2>/dev/null && ( set -o noclobber; echo $$ > "$LOCK/owner" ) 2>/dev/null; do
     tries=$((tries + 1)); [ "$tries" -gt 100 ] && { echo "error: ledger lock timeout" >&2; exit 1; }
     sleep 0.05
   done
-  trap 'rmdir "$LOCK" 2>/dev/null' EXIT INT TERM
+  trap 'rm -f "$LOCK/owner"; rmdir "$LOCK" 2>/dev/null' EXIT INT TERM
 }
-release_lock() { rmdir "$LOCK" 2>/dev/null; trap - EXIT INT TERM; }
+release_lock() { rm -f "$LOCK/owner"; rmdir "$LOCK" 2>/dev/null; trap - EXIT INT TERM; }
 
 case "$cmd" in
   append)

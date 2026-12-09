@@ -172,6 +172,26 @@ else
 fi
 teardown
 
+# ── Test 5b: 비원자 mkdir(uutils) 하 병렬 next 가 같은 entry 를 중복 pop 하지 않음 (#312) ──
+# ubuntu-26.04 의 uutils mkdir 은 경쟁 시 둘 다 성공을 반환한다 — 항상 성공하는 shim 으로 재현.
+echo "Test 5b: parallel next under non-atomic mkdir"
+setup_fixture
+SHIM="$TMP/shim"; mkdir -p "$SHIM"; REAL_MKDIR="$(command -v mkdir)"
+printf '#!/bin/bash\nexec "%s" -p "$@"\n' "$REAL_MKDIR" > "$SHIM/mkdir"; chmod +x "$SHIM/mkdir"
+for t in a b c; do bash "$QUEUE" add "task $t" >/dev/null; done
+for i in 1 2 3 4 5 6; do ( PATH="$SHIM:$PATH" bash "$QUEUE" next > "$TMP/pop.$i" 2>/dev/null ) & done
+wait
+POPPED=$(cat "$TMP"/pop.* | grep -v '^$' | wc -l | tr -d ' ')
+UNIQ=$(cat "$TMP"/pop.* | grep -v '^$' | sort -u | wc -l | tr -d ' ')
+if [ "$POPPED" = "3" ] && [ "$UNIQ" = "3" ]; then
+  echo "  ✓ 5b.1 6-way 병렬 next → 3건 유니크 pop (중복 없음)"
+  PASS=$((PASS + 1))
+else
+  echo "  ✗ 5b.1 popped=$POPPED uniq=$UNIQ (want 3/3, lock 이 mkdir 원자성에 의존)"
+  FAIL=$((FAIL + 1))
+fi
+teardown
+
 # ── Test 6: next — queued 첫 entry pop + running 마킹 ──────
 echo "Test 6: next pops first queued entry"
 setup_fixture
