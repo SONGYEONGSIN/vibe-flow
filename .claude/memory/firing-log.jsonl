@@ -38,3 +38,4 @@
 {"ts":"2026-12-10T21:17:12Z","phase":"phase2-append","detail":"ledger append 7건 완료(F-BW01~F-BW07)","base_sha":"05d85b5"}
 {"ts":"2026-12-10T21:17:53Z","phase":"phase2-commit","detail":"라운드 브랜치 push 완료: chore/audit-round-BW","base_sha":"cec7c3c"}
 {"ts":"2026-12-10T21:18:06Z","phase":"phase2-memory-start","detail":"MEMORY 인덱스 편집 착수","base_sha":"cec7c3c"}
+{"ts":"2026-12-10T21:21:16Z","phase":"phase2-memory","detail":"MEMORY 인덱스 갱신 완료 — round BW F-BW01~F-BW08 (8건, F-BW08은 memory-index.sh 자체 버그 발견분)","base_sha":"6a5d418"}
