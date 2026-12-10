@@ -24,7 +24,7 @@
 
 - hook 규칙 등 프로젝트 패턴 → **[patterns.md](patterns.md)**.
 - 라운드별 상세 서사(R1~AC, 26 라운드) → **[audit-rounds.md](audit-rounds.md)**. 4-필드 finding 원본은 `audit-ledger.jsonl`.
-- **최근 = 라운드 BW (F-BW01~F-BW07)** — D1 2건(MEMORY.md 200줄 cap write-gate 누락, harness-evolution.md ledger 스키마 문서 drift) + D2 4건(docs/REFERENCE.md·orchestrators/README.md 컴포넌트 카운트/경로 drift, .codex/ 미문서화 미러 54파일 + 10개 agent toml 의 .Codex 대소문자 불일치로 message-bus 단절) + D4 1건(eval-regression-check.sh 가 mikefarah/yq 전제, kislyuk/yq 환경에서 templates YAML 4건 거짓 회귀).
+- **최근 = 라운드 BW (F-BW01~F-BW08)** — D1 3건(MEMORY.md 200줄 cap write-gate 누락, harness-evolution.md ledger 스키마 문서 drift, memory-index.sh 가 동일 라운드 재호출 시 직전 상태를 leaf 에 중복 archive) + D2 4건(docs/REFERENCE.md·orchestrators/README.md 컴포넌트 카운트/경로 drift, .codex/ 미문서화 미러 54파일 + 10개 agent toml 의 .Codex 대소문자 불일치로 message-bus 단절) + D4 1건(eval-regression-check.sh 가 mikefarah/yq 전제, kislyuk/yq 환경에서 templates YAML 4건 거짓 회귀).
 - **`F-AC05` 인과 가설 반증 (2026-08-28)** — MEMORY 인덱스를 64KB→8KB 로 줄였는데도 08-28 발화가 **같은 `phase2-memory-start` 에서 멈췄다**. 인덱스 비대는 `phase2-memory` 중단의 원인이 아니다. 바이트 cap 자체는 유효(게이트 신설·인덱스 -87%)하나, 4회 연속(AB/AC/AC재시도/AD) 같은 지점 중단의 원인은 **미규명**으로 남는다 → F-AD09.
 
 ## Brainstorm 인덱스 (최근)
