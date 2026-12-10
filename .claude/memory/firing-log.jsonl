@@ -37,3 +37,4 @@
 {"ts":"2026-12-10T21:17:10Z","phase":"phase2-agents","detail":"2/2 회수, finding 후보 7건(D1x2 D2x4 D4x1-self)","base_sha":"95c3f8d"}
 {"ts":"2026-12-10T21:17:12Z","phase":"phase2-append","detail":"ledger append 7건 완료(F-BW01~F-BW07)","base_sha":"05d85b5"}
 {"ts":"2026-12-10T21:17:53Z","phase":"phase2-commit","detail":"라운드 브랜치 push 완료: chore/audit-round-BW","base_sha":"cec7c3c"}
+{"ts":"2026-12-10T21:18:06Z","phase":"phase2-memory-start","detail":"MEMORY 인덱스 편집 착수","base_sha":"cec7c3c"}
