@@ -35,3 +35,4 @@
 {"ts":"2026-12-10T21:07:47Z","phase":"phase1-start","detail":"VERIFY 완료, AUDIT 진입 — round=BW dims=D1,D2","base_sha":"8a63b25"}
 {"ts":"2026-12-10T21:07:49Z","phase":"phase2-dispatch","detail":"dimension agent 2개 dispatch (D1 general-purpose, D2 architecture)","base_sha":"b8445f1"}
 {"ts":"2026-12-10T21:17:10Z","phase":"phase2-agents","detail":"2/2 회수, finding 후보 7건(D1x2 D2x4 D4x1-self)","base_sha":"95c3f8d"}
+{"ts":"2026-12-10T21:17:12Z","phase":"phase2-append","detail":"ledger append 7건 완료(F-BW01~F-BW07)","base_sha":"05d85b5"}
