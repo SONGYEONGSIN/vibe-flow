@@ -88,5 +88,21 @@ echo "Test L10: 정상 크기는 통과 (과차단 아님)"
 OKD="$TMP/okbytes"; make_clean "$OKD"
 bash "$LINT" "$OKD" >/dev/null 2>&1; assert_exit "byte-ok-exit0" "0" "$?"
 
+echo "Test L11: 하위 디렉토리(brainstorms/) 산문 속 '[[name]]' 은 스코프 밖 — WARN 오탐 아님 (F-R15)"
+# 고아 leaf 검사(:41)는 brainstorms/ 등 하위 디렉토리를 명시적으로 제외(비재귀, 주석:
+# "하위 디렉토리는 제외 — 개별 미등재가 정책"). [[name]] 미해결 검사(:68)는 grep -r 로
+# 재귀 스캔해 같은 스코프 원칙을 어기고, brainstorms/ 문서가 형식을 설명하려 적은
+# 리터럴 '[[name]]' 예시까지 "미해결 wikilink" 로 오탐한다.
+mkdir -p "$TMP/scope/brainstorms"
+make_clean "$TMP/scope"
+printf '형식 예시: `[[name]]` 는 위키링크 관습이다.\n' > "$TMP/scope/brainstorms/20260101-spec.md"
+OUT11="$(bash "$LINT" "$TMP/scope" 2>&1)"; rc11=$?
+assert_exit "subdir-prose-exit0" "0" "$rc11"
+if echo "$OUT11" | grep -q '\[\[name\]\] 미해결'; then
+  echo "  ✗ subdir-prose-no-false-warn ('[[name]] 미해결' 오탐 발생)"; FAIL=$((FAIL+1))
+else
+  echo "  ✓ subdir-prose-no-false-warn"; PASS=$((PASS+1))
+fi
+
 echo ""; echo "PASS=$PASS FAIL=$FAIL"
 [ "$FAIL" -eq 0 ]
