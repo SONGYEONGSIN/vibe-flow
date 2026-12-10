@@ -40,3 +40,4 @@
 {"ts":"2026-12-10T21:18:06Z","phase":"phase2-memory-start","detail":"MEMORY 인덱스 편집 착수","base_sha":"cec7c3c"}
 {"ts":"2026-12-10T21:21:16Z","phase":"phase2-memory","detail":"MEMORY 인덱스 갱신 완료 — round BW F-BW01~F-BW08 (8건, F-BW08은 memory-index.sh 자체 버그 발견분)","base_sha":"6a5d418"}
 {"ts":"2026-12-10T21:26:47Z","phase":"phase4","detail":"큐 task 20260807T211211Z-3a80(F-R15) 완료 — PR #317 생성, status-update done","base_sha":"b1206fe"}
+{"ts":"2026-12-10T21:27:12Z","phase":"phase7","detail":"graduation tick clean — disarmed(no-op). cycle 완료: PR #316(round BW, VERIFY+AUDIT 8건), PR #317(fix F-R15). 양쪽 HOLD_TIER(merge-gate, AUTO_MERGE_TIER=off) — 사람 머지 대기","base_sha":"b1206fe"}
